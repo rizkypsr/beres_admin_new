@@ -16,7 +16,7 @@ class transaksijsexport implements StreamableExport
             ->with(['kecamatan', 'customer', 'produkjs'])
             ->orderBy('created_at', 'desc')
             // Tie-breaker so chunked reads never skip or repeat rows sharing a timestamp.
-            ->orderBy('id_transaksijs');
+            ->orderBy('id_transaksijs', 'desc');
 
         if (auth()->user()->role != 'superadmin') {
             $query->where('id_kc_js', auth()->user()->id_kecamatan_user);
